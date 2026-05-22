@@ -26,7 +26,7 @@ document.querySelectorAll(".brand-logo, .footer-logo").forEach((img) =>
 );
 
 const TROY_OUNCE_GRAMS = 31.1034768;
-const CACHE_KEY = "hanuman-jewellers-live-rates";
+const CACHE_KEY = "hanuman-jewellers-rates-v2";
 const refreshButton = document.querySelector("#refresh-rates");
 const statusEl = document.querySelector("#rate-status");
 const header = document.querySelector(".site-header");
@@ -117,26 +117,33 @@ async function fetchJson(url) {
 }
 
 async function fetchMetalPrice(symbol) {
-  const data = await fetchJson(`https://api.gold-api.com/price/${symbol}`);
-  const price = Number(data.price);
+  // Primary: gold-api.com
+  try {
+    const data = await fetchJson(`https://api.gold-api.com/price/${symbol}`);
+    const price = Number(data.price);
+    if (Number.isFinite(price) && price > 0) return price;
+  } catch (_) {}
 
-  if (!Number.isFinite(price)) {
+  // Fallback: metals.live
+  const name = symbol === "XAU" ? "gold" : "silver";
+  const data = await fetchJson(`https://api.metals.live/v1/spot/${name}`);
+  const price = Number(data[0]?.[name]);
+  if (!Number.isFinite(price) || price <= 0) {
     throw new Error(`No usable price for ${symbol}`);
   }
-
   return price;
 }
 
 async function fetchUsdInr() {
+  // fawazahmed0 currency API (jsDelivr CDN) — supports INR, no key needed
   const data = await fetchJson(
-    "https://api.frankfurter.dev/v1/latest?from=USD&to=INR"
+    "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json"
   );
-  const rate = Number(data.rates?.INR);
+  const rate = Number(data.usd?.inr);
 
-  if (!Number.isFinite(rate)) {
+  if (!Number.isFinite(rate) || rate < 50) {
     throw new Error("No usable USD/INR rate");
   }
-
   return rate;
 }
 
@@ -157,7 +164,7 @@ async function loadRates() {
       gold24PerGram,
       gold22PerGram: gold24PerGram * (22 / 24),
       silverPerKg: silverPerGram * 1000,
-      source: "Gold API spot quotes and Frankfurter USD/INR",
+      source: "Gold API + live USD/INR rate",
       timestamp: Date.now(),
     };
 
