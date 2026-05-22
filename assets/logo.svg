@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-label="Hanuman Jewellers logo emblem">
+  <defs>
+    <linearGradient id="gA" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#FAE48C"/>
+      <stop offset="42%"  stop-color="#C98209"/>
+      <stop offset="100%" stop-color="#7B4D07"/>
+    </linearGradient>
+    <linearGradient id="gB" x1="170" y1="20" x2="30" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#FAE48C"/>
+      <stop offset="55%"  stop-color="#D4A520"/>
+      <stop offset="100%" stop-color="#7B4D07"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer ring -->
+  <circle cx="100" cy="100" r="94" fill="none" stroke="url(#gA)" stroke-width="2.5"/>
+  <!-- Inner thin separator ring -->
+  <circle cx="100" cy="100" r="83" fill="none" stroke="url(#gA)" stroke-width="0.8"/>
+
+  <!-- 8 diamond ornaments straddling outer ring (rotate around center) -->
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(0,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(45,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(90,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(135,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(180,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(225,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(270,100,100)"/>
+  <polygon points="100,3  103,9.5  100,16  97,9.5"  fill="url(#gA)" transform="rotate(315,100,100)"/>
+
+  <!-- 8 lotus petals: teardrop from r≈44 (base) to r≈81 (tip) -->
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(0,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(45,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(90,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(135,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(180,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(225,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(270,100,100)"/>
+  <path d="M100 56 C107 49,111 33,100 19 C89 33,93 49,100 56Z" fill="url(#gA)" opacity="0.90" transform="rotate(315,100,100)"/>
+
+  <!-- Center disc: covers petal bases, creates clean medallion -->
+  <circle cx="100" cy="100" r="46" fill="#FFFAF1"/>
+  <circle cx="100" cy="100" r="46" fill="none" stroke="url(#gA)" stroke-width="1.8"/>
+  <circle cx="100" cy="100" r="39" fill="none" stroke="url(#gA)" stroke-width="0.6" opacity="0.55"/>
+
+  <!-- HJ monogram -->
+  <text x="100" y="100"
+    font-family="'Cinzel', Georgia, serif"
+    font-size="26"
+    font-weight="700"
+    fill="url(#gA)"
+    text-anchor="middle"
+    dominant-baseline="central"
+    letter-spacing="4">HJ</text>
+</svg>

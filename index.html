@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hanuman Jewellers - trusted gold and silver jewellery with live indicative gold and silver prices."
+    />
+    <title>Hanuman Jewellers | Live Gold &amp; Silver Prices</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://api.gold-api.com" />
+    <link rel="preconnect" href="https://api.frankfurter.dev" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="site-header" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Hanuman Jewellers home">
+        <img class="brand-logo" src="assets/logo.png" alt="" aria-hidden="true" />
+        <span>
+          <strong>Hanuman Jewellers</strong>
+          <small>Gold &nbsp;·&nbsp; Silver &nbsp;·&nbsp; Bridal</small>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <a href="#rates">Live Rates</a>
+        <a href="#collections">Collections</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ── Hero ──────────────────────────────────────────── -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Trusted jewellery for every occasion</p>
+          <h1 id="hero-title">Hanuman<br />Jewellers</h1>
+          <p class="hero-copy">
+            Fine gold and silver jewellery with transparent daily pricing,
+            thoughtful designs, and personal service.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#rates">View Live Prices</a>
+            <a class="button secondary" href="tel:+910000000000">Call Store</a>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge">BIS Hallmarked</span>
+            <span class="hero-badge">Est. Since 1985</span>
+            <span class="hero-badge">Trusted by 10,000+ Families</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Live Rates ─────────────────────────────────────── -->
+      <section class="rates-section" id="rates" aria-labelledby="rates-title">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Market-linked indicative prices</p>
+          <h2 id="rates-title">Live Gold &amp; Silver Prices</h2>
+          <p>
+            Rates refresh from market data and are converted to INR. Final shop
+            prices may vary with purity, making charges, GST, and local market
+            premiums.
+          </p>
+        </div>
+
+        <div class="rate-toolbar reveal">
+          <span id="rate-status">Loading live market rates…</span>
+          <button id="refresh-rates" type="button" aria-label="Refresh live prices">
+            Refresh
+          </button>
+        </div>
+
+        <div class="rate-grid" aria-live="polite">
+          <article class="rate-card reveal">
+            <span class="metal gold">Gold</span>
+            <h3>24K Gold</h3>
+            <p class="price" id="gold-24">--</p>
+            <small>per gram</small>
+          </article>
+          <article class="rate-card reveal" style="--reveal-delay:0.1s">
+            <span class="metal gold">Gold</span>
+            <h3>22K Gold</h3>
+            <p class="price" id="gold-22">--</p>
+            <small>per gram</small>
+          </article>
+          <article class="rate-card reveal" style="--reveal-delay:0.2s">
+            <span class="metal silver">Silver</span>
+            <h3>Silver</h3>
+            <p class="price" id="silver-kg">--</p>
+            <small>per kilogram</small>
+          </article>
+        </div>
+      </section>
+
+      <hr class="gold-divider" />
+
+      <!-- ── Collections ────────────────────────────────────── -->
+      <section class="collections" id="collections" aria-labelledby="collections-title">
+        <div class="section-heading compact reveal">
+          <p class="eyebrow">Collections</p>
+          <h2 id="collections-title">Jewellery Made for Milestones</h2>
+          <p>From grand bridal sets to everyday elegance — every piece crafted with care.</p>
+        </div>
+        <div class="collection-grid">
+          <article class="reveal">
+            <div class="collection-icon" aria-hidden="true">💍</div>
+            <h3>Bridal Gold</h3>
+            <p>
+              Necklaces, bangles, earrings, and complete wedding sets crafted for
+              your most special day.
+            </p>
+          </article>
+          <article class="reveal" style="--reveal-delay:0.1s">
+            <div class="collection-icon" aria-hidden="true">✨</div>
+            <h3>Daily Wear</h3>
+            <p>
+              Lightweight chains, rings, studs, and bracelets designed for
+              everyday elegance and comfort.
+            </p>
+          </article>
+          <article class="reveal" style="--reveal-delay:0.2s">
+            <div class="collection-icon" aria-hidden="true">🪙</div>
+            <h3>Silver Articles</h3>
+            <p>
+              Silver coins, pooja articles, anklets, utensils, and gifting
+              pieces for every occasion.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="gold-divider" />
+
+      <!-- ── Our Promise ────────────────────────────────────── -->
+      <section class="features" aria-labelledby="features-title">
+        <div class="section-heading compact reveal">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2 id="features-title">Our Promise to You</h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">🏅</div>
+            <h3>BIS Hallmarked</h3>
+            <p>
+              Every gold ornament carries the BIS hallmark — your guarantee of
+              certified purity and quality.
+            </p>
+          </div>
+          <div class="feature-card reveal" style="--reveal-delay:0.1s">
+            <div class="feature-icon" aria-hidden="true">💎</div>
+            <h3>Master Craftsmanship</h3>
+            <p>
+              Four decades of skilled artistry, blending traditional designs
+              with contemporary elegance.
+            </p>
+          </div>
+          <div class="feature-card reveal" style="--reveal-delay:0.2s">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Transparent Pricing</h3>
+            <p>
+              Live market-linked rates with no hidden charges. Every customer
+              deserves complete clarity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Visit ──────────────────────────────────────────── -->
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div class="reveal">
+          <p class="eyebrow">Store details</p>
+          <h2 id="visit-title">Visit Hanuman Jewellers</h2>
+          <p>
+            Come visit us at Saharanpur's trusted jewellery destination.
+            Puru Verma and our team are here to help you find the perfect piece.
+          </p>
+        </div>
+        <div class="contact-panel reveal">
+          <a class="contact-item" href="tel:+918445253204">
+            <span class="contact-item-icon" aria-hidden="true">📞</span>
+            <span>+91 84452 53204</span>
+          </a>
+          <a class="contact-item" href="https://wa.me/918445253204">
+            <span class="contact-item-icon" aria-hidden="true">💬</span>
+            <span>WhatsApp: +91 84452 53204</span>
+          </a>
+          <div class="contact-item">
+            <span class="contact-item-icon" aria-hidden="true">📍</span>
+            <span>Sarrafa Bazar, near Jain Mandir, Pansari Bazar,<br>Halwai Hatta, Subhash Nagar, Saharanpur,<br>Uttar Pradesh 247001</span>
+          </div>
+          <a class="contact-item" href="https://instagram.com/hanumanjewelers009" target="_blank" rel="noopener">
+            <span class="contact-item-icon" aria-hidden="true">📸</span>
+            <span>@hanumanjewelers009</span>
+          </a>
+          <div class="contact-item">
+            <span class="contact-item-icon" aria-hidden="true">🕐</span>
+            <span>Open Today: 10:00 AM – 8:30 PM</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer>
+      <span>&copy; <span id="year"></span> Hanuman Jewellers. All rights reserved.</span>
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo.png" alt="Hanuman Jewellers" />
+      </div>
+      <span class="footer-right">Indicative market rates only</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
